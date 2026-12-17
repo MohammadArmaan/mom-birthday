@@ -1,0 +1,9 @@
+node_modules
+.next
+next-env.d.ts
+
+# personal photos (unused by the site)
+public/*.heif
+public/*.jpeg
+.env*
+.DS_Store

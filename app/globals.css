@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fff7f0;
+  --color-blush: #ffdcd8;
+  --color-rose: #e0607e;
+  --color-wine: #4a1530;
+  --color-plum: #26091a;
+  --color-gold: #d4a24c;
+  --font-display: var(--font-playfair), serif;
+  --font-script: var(--font-script), cursive;
+  --font-body: var(--font-cormorant), serif;
+}
+
+html { background: var(--color-plum); }
+body {
+  font-family: var(--font-body); font-size: 1.15rem; color: var(--color-wine);
+  background: var(--color-cream); overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+body.locked { overflow: hidden; height: 100vh; }
+
+.font-script { font-family: var(--font-script); }
+.font-display { font-family: var(--font-display); }
+.gold-text {
+  background: linear-gradient(100deg, #f6d98a, #d4a24c 40%, #fff0c2 55%, #c58b2f);
+  -webkit-background-clip: text; background-clip: text; color: transparent; background-size: 200% auto;
+  animation: shine 6s linear infinite;
+}
+@keyframes shine { to { background-position: 200% center; } }
+.rose-text { background: linear-gradient(100deg, #e0607e, #ff9aa8, #c13a68); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+.word { display: inline-block; opacity: .14; will-change: opacity, transform; }
+.glow { filter: drop-shadow(0 0 30px rgba(255,170,150,.55)) drop-shadow(0 20px 40px rgba(40,5,25,.5)); }
+@media (prefers-reduced-motion: reduce) { .gold-text { animation: none; } }
+
+/* ---- Urdu / Kannada typography ---- */
+html[lang="ur"] body, html[lang="ur"] .font-display, html[lang="ur"] .font-script { font-family: var(--font-urdu), serif; }
+html[lang="kn"] body, html[lang="kn"] .font-display, html[lang="kn"] .font-script { font-family: var(--font-kannada), serif; }
+/* no italics, tracking or tight leading: they break joined scripts */
+html:not([lang="en"]) * { letter-spacing: normal !important; font-style: normal !important; }
+html[lang="ur"] .font-display, html[lang="ur"] .font-script, html[lang="ur"] p, html[lang="ur"] h1, html[lang="ur"] h2, html[lang="ur"] h3 { line-height: 2.1 !important; }
+html[lang="kn"] .font-display, html[lang="kn"] .font-script, html[lang="kn"] p, html[lang="kn"] h1, html[lang="kn"] h2, html[lang="kn"] h3 { line-height: 1.6 !important; }
+html:not([lang="en"]) .gold-text, html:not([lang="en"]) .rose-text { padding: .25em .1em; }
+html:not([lang="en"]) .h-script { font-size: clamp(1.8rem, 6vw, 3.6rem) !important; }
+html:not([lang="en"]) .ws-item h3 { font-size: clamp(3rem, 12vw, 7rem) !important; }
